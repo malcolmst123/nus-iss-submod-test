@@ -5,6 +5,7 @@ Snip is split into one backend and two clients:
 - `backend`: Bun HTTP API + redirect service
 - `frontend`: Angular web UI
 - `cli`: Node command-line client
+- `bundle`: generated deployable output (backend + built frontend + CLI)
 
 This `main` branch is an aggregator. It does not hold implementation code directly; it pins each layer as a submodule that tracks its own branch.
 
@@ -29,6 +30,7 @@ Superproject tree:
 - `backend/` (submodule)
 - `frontend/` (submodule)
 - `cli/` (submodule)
+- `bundle/` (generated submodule tracking `bundle`)
 
 ## Clone Correctly
 
@@ -82,3 +84,19 @@ git commit -m "Bump <path> submodule pointer"
 ```
 
 This records the new submodule commit pointer in `main`.
+
+## Generated Bundle
+
+Use `scripts/build-bundle.mjs` to generate and commit the deployable `bundle/` submodule output.
+
+```bash
+node scripts/build-bundle.mjs
+```
+
+Optional publish mode pushes both the bundle branch and main branch pointer updates:
+
+```bash
+node scripts/build-bundle.mjs --push
+```
+
+The script is safe to rerun: if no files changed, it reports a no-op and skips empty commits.
