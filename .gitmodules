@@ -10,3 +10,7 @@
 	path = cli
 	url = https://github.com/malcolmst123/nus-iss-submod-test.git
 	branch = cli
+[submodule "bundle"]
+	path = bundle
+	url = https://github.com/malcolmst123/nus-iss-submod-test.git
+	branch = bundle
