@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+:root {
+	--bg-0: #060607;
+	--bg-1: #0b0b0d;
+	--surface-0: #111216;
+	--surface-1: #151821;
+	--text-0: #f5f7ff;
+	--text-1: #c7cbd9;
+	--text-2: #8f96ab;
+	--border-0: rgba(255, 255, 255, 0.12);
+	--border-1: rgba(255, 255, 255, 0.2);
+	--ok: #7ef0c4;
+	--error: #ff9ca9;
+	--accent-gradient: linear-gradient(135deg, #ff8a5b 0%, #ff5d8f 45%, #ff9f66 100%);
+	--shadow-card: 0 18px 48px rgba(0, 0, 0, 0.45);
+	--glow-input: 0 0 0 4px rgba(255, 126, 112, 0.12), 0 12px 32px rgba(0, 0, 0, 0.45);
+	--radius-sm: 12px;
+	--radius-md: 18px;
+	--radius-lg: 24px;
+	--radius-pill: 999px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+	background:
+		radial-gradient(circle at 50% 14%, rgba(255, 116, 86, 0.3), transparent 46%),
+		radial-gradient(circle at 57% 20%, rgba(255, 96, 151, 0.22), transparent 42%),
+		radial-gradient(circle at 43% 18%, rgba(255, 171, 90, 0.18), transparent 40%),
+		linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 46%);
+	color: var(--text-0);
+	font-family: 'Manrope', 'Plus Jakarta Sans', 'Avenir Next', 'Segoe UI', sans-serif;
+	text-rendering: geometricPrecision;
+	-webkit-font-smoothing: antialiased;
+	line-height: 1.5;
+}
+
+a {
+	color: #ffd4c2;
+	text-decoration: none;
+	transition: color 180ms ease;
+}
+
+a:hover {
+	color: #fff2ea;
+}

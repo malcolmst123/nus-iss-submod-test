@@ -1,12 +1,13 @@
 <main class="shell">
-  <section class="card">
-    <h1>Snip</h1>
+  <section class="hero card">
+    <h1 class="hero-title">Snip</h1>
     <p class="subtitle">Short links, no clutter.</p>
 
-    <form (submit)="onSubmit($event)" class="form">
-      <label for="urlInput">Paste URL</label>
-      <div class="row">
+    <form (submit)="onSubmit($event)" class="form" aria-label="Create short link">
+      <label for="urlInput" class="input-label">Paste URL</label>
+      <div class="row chat-input-row">
         <input
+          class="url-input"
           id="urlInput"
           type="url"
           placeholder="https://example.com/very/long/path"
@@ -14,26 +15,28 @@
           (input)="onInput($any($event.target).value)"
           [disabled]="loading()"
         />
-        <button type="submit" [disabled]="loading()">{{ loading() ? 'Saving...' : 'Create' }}</button>
+        <button class="create-btn" type="submit" [disabled]="loading()">{{ loading() ? 'Saving...' : 'Create' }}</button>
       </div>
     </form>
 
     @if (error()) {
-      <p class="error">{{ error() }}</p>
+      <p class="notice error">{{ error() }}</p>
     }
 
     @if (createdLink()) {
-      <p class="success">
+      <p class="notice success">
         New short link:
         <a [href]="createdLink()!.shortUrl" target="_blank" rel="noopener">{{ createdLink()!.shortUrl }}</a>
       </p>
     }
   </section>
 
-  <section class="card">
-    <h2>All Links</h2>
+  <section class="card links-card">
+    <div class="section-head">
+      <h2>All Links</h2>
+    </div>
     @if (links().length === 0) {
-      <p class="empty">No links yet.</p>
+      <p class="notice empty">No links yet.</p>
     } @else {
       <div class="table-wrap">
         <table>
