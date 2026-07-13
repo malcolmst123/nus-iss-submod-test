@@ -1,0 +1,64 @@
+<main class="shell">
+  <section class="card">
+    <h1>Snip</h1>
+    <p class="subtitle">Short links, no clutter.</p>
+
+    <form (submit)="onSubmit($event)" class="form">
+      <label for="urlInput">Paste URL</label>
+      <div class="row">
+        <input
+          id="urlInput"
+          type="url"
+          placeholder="https://example.com/very/long/path"
+          [value]="urlInput()"
+          (input)="onInput($any($event.target).value)"
+          [disabled]="loading()"
+        />
+        <button type="submit" [disabled]="loading()">{{ loading() ? 'Saving...' : 'Create' }}</button>
+      </div>
+    </form>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    @if (createdLink()) {
+      <p class="success">
+        New short link:
+        <a [href]="createdLink()!.shortUrl" target="_blank" rel="noopener">{{ createdLink()!.shortUrl }}</a>
+      </p>
+    }
+  </section>
+
+  <section class="card">
+    <h2>All Links</h2>
+    @if (links().length === 0) {
+      <p class="empty">No links yet.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Original URL</th>
+              <th>Hits</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (link of links(); track link.code) {
+              <tr>
+                <td>
+                  <a [href]="link.shortUrl" target="_blank" rel="noopener">{{ link.code }}</a>
+                </td>
+                <td>
+                  <a [href]="link.url" target="_blank" rel="noopener">{{ link.url }}</a>
+                </td>
+                <td>{{ link.hits }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
